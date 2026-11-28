@@ -1,16 +1,16 @@
 import { Route, Routes } from 'react-router-dom';
-import { Layout } from './components/Layout.jsx';
-import { ProtectedRoute } from './components/ProtectedRoute.jsx';
-import { Home } from './pages/Home.jsx';
-import { Login, Register } from './pages/Auth.jsx';
-import { PropertyDetail } from './pages/PropertyDetail.jsx';
-import { Bookings } from './pages/Bookings.jsx';
-import { Favorites } from './pages/Favorites.jsx';
-import { Notifications } from './pages/Notifications.jsx';
-import { OwnerProperties } from './pages/OwnerProperties.jsx';
-import { AdminProperties } from './pages/AdminProperties.jsx';
-import { Profile } from './pages/Profile.jsx';
-import { Forbidden, NotFound } from './pages/Simple.jsx';
+import { Layout } from './components/Layout/Layout.jsx';
+import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute.jsx';
+import { Home } from './pages/Home/Home.jsx';
+import { Login, Register } from './pages/Auth/Auth.jsx';
+import { PropertyDetail } from './pages/PropertyDetail/PropertyDetail.jsx';
+import { Bookings } from './pages/Bookings/Bookings.jsx';
+import { Favorites } from './pages/Favorites/Favorites.jsx';
+import { Notifications } from './pages/Notifications/Notifications.jsx';
+import { OwnerProperties } from './pages/OwnerProperties/OwnerProperties.jsx';
+import { AdminProperties } from './pages/AdminProperties/AdminProperties.jsx';
+import { Profile } from './pages/Profile/Profile.jsx';
+import { Forbidden, NotFound } from './pages/Simple/Simple.jsx';
 
 export function App() {
   return (

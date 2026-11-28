@@ -1,7 +1,8 @@
+import './Profile.css';
 import { useState } from 'react';
-import { api } from '../api/client.js';
-import { useAuth } from '../context/AuthContext.jsx';
-import { ErrorBanner, errorText, formatDateTime } from '../components/ui.jsx';
+import { api } from '../../api/client.js';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { ErrorBanner, errorText, formatDateTime } from '../../components/ui/ui.jsx';
 
 export function Profile() {
   const { user, roles, refreshIdentity, logout } = useAuth();
@@ -48,7 +49,7 @@ export function Profile() {
   };
 
   return (
-    <section className="narrow auth-card" style={{ maxWidth: 620 }}>
+    <section className="narrow auth-card profile-page" style={{ maxWidth: 620 }}>
       <h1>Profile</h1>
       <p className="muted">{user?.email}</p>
       <div className="meta" style={{ justifyContent: 'center' }}>

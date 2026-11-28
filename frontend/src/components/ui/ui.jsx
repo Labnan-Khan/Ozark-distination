@@ -1,3 +1,4 @@
+import './ui.css';
 export function ErrorBanner({ error, onClose }) {
   if (!error) return null;
   return (

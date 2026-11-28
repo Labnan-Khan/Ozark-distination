@@ -1,8 +1,9 @@
+import './Auth.css';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { api } from '../api/client.js';
-import { useAuth } from '../context/AuthContext.jsx';
-import { ErrorBanner, errorText } from '../components/ui.jsx';
+import { api } from '../../api/client.js';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { ErrorBanner, errorText } from '../../components/ui/ui.jsx';
 
 export function Login() {
   const { login } = useAuth();

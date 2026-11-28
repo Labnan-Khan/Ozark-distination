@@ -1,0 +1,57 @@
+.error {
+  background: #fff0f0;
+  border: 1px solid #ffc9c9;
+  color: #a02020;
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.center { text-align: center; padding: 44px 0; color: var(--muted); }
+
+.empty {
+  text-align: center;
+  padding: 44px 24px;
+  background: var(--soft);
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  color: var(--muted);
+}
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 30px; }
+.pagination button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 700;
+}
+.pagination button:hover:not(:disabled) { border-color: var(--ink); }
+
+.pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: capitalize;
+  background: var(--soft);
+  color: var(--muted);
+}
+.pill.available,
+.pill.approved,
+.pill.confirmed,
+.pill.active { background: #e7f7e9; color: var(--green); }
+.pill.pending,
+.pill.cancellation_requested,
+.pill.cancellation-requested { background: #fff3d6; color: #8a5b00; }
+.pill.booked,
+.pill.unavailable,
+.pill.rejected,
+.pill.cancelled { background: #fdeceb; color: #c1352d; }
+
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: 14px; }

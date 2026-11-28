@@ -1,0 +1,5 @@
+.notifications-page .list-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

@@ -1,5 +1,7 @@
+import './PropertyCard.css';
+import '../ui/ui.css';
 import { Link } from 'react-router-dom';
-import { money } from '../api/client.js';
+import { money } from '../../api/client.js';
 
 function attributeValue(property, key) {
   const attribute = property?.attributes?.find((item) => item.key === key);

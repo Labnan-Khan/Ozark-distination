@@ -1,6 +1,7 @@
+import './Notifications.css';
 import { useEffect, useState } from 'react';
-import { api } from '../api/client.js';
-import { ErrorBanner, Loading, Pagination, errorText, formatDateTime } from '../components/ui.jsx';
+import { api } from '../../api/client.js';
+import { ErrorBanner, Loading, Pagination, errorText, formatDateTime } from '../../components/ui/ui.jsx';
 
 function idOf(value) {
   return typeof value === 'string' ? value : value?._id || value?.id || '';
@@ -52,7 +53,7 @@ export function Notifications() {
   };
 
   return (
-    <section>
+    <section className="notifications-page">
       <div className="section-heading">
         <div>
           <h1>Notifications</h1>

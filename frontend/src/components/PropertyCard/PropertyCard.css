@@ -1,0 +1,57 @@
+.property-card { display: block; color: inherit; }
+.property-card:hover { text-decoration: none; }
+
+.property-image {
+  height: 210px;
+  background: var(--soft);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.property-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.property-card:hover .property-image img { transform: scale(1.045); }
+
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.property-body { padding: 12px 2px 0; }
+.property-body h3 { font-size: 15px; margin-bottom: 3px; }
+.property-body p { margin-bottom: 2px; }
+
+.price-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 9px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.price-row span { font-weight: 800; }
+
+.property-image .pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+@media (max-width: 620px) {
+  .property-image { height: 200px; }
+}

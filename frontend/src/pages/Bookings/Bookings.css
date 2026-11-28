@@ -1,0 +1,5 @@
+.bookings-page .toolbar { margin-bottom: 16px; }
+
+.bookings-page .list-item {
+  align-items: flex-start;
+}

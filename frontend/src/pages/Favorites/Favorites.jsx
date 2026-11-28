@@ -1,7 +1,8 @@
+import './Favorites.css';
 import { useEffect, useState } from 'react';
-import { api } from '../api/client.js';
-import { PropertyCard } from '../components/PropertyCard.jsx';
-import { ErrorBanner, Loading, Pagination, errorText } from '../components/ui.jsx';
+import { api } from '../../api/client.js';
+import { PropertyCard } from '../../components/PropertyCard/PropertyCard.jsx';
+import { ErrorBanner, Loading, Pagination, errorText } from '../../components/ui/ui.jsx';
 
 function idOf(value) {
   return typeof value === 'string' ? value : value?._id || value?.id || '';
@@ -40,7 +41,7 @@ export function Favorites() {
   };
 
   return (
-    <section>
+    <section className="favorites-page">
       <h1>Favorites</h1>
       <p className="muted">Saved properties that are currently published and available.</p>
       <ErrorBanner error={error} onClose={() => setError('')} />

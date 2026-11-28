@@ -1,6 +1,8 @@
+import './Home.css';
+import '../../components/ui/ui.css';
 import { useEffect, useState } from 'react';
-import { api, queryString } from '../api/client.js';
-import { PropertyCard } from '../components/PropertyCard.jsx';
+import { api, queryString } from '../../api/client.js';
+import { PropertyCard } from '../../components/PropertyCard/PropertyCard.jsx';
 
 const emptyFilters = {
   q: '', city: '', categoryId: '', minPrice: '', maxPrice: '',

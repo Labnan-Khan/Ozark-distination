@@ -1,8 +1,9 @@
+import './PropertyDetail.css';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, money, queryString } from '../api/client.js';
-import { useAuth } from '../context/AuthContext.jsx';
-import { ErrorBanner, Loading, StatusPill, errorText, formatDate } from '../components/ui.jsx';
+import { api, money, queryString } from '../../api/client.js';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { ErrorBanner, Loading, StatusPill, errorText, formatDate } from '../../components/ui/ui.jsx';
 
 const PERIOD_DAYS = { daily: 1, weekly: 7, monthly: 30, yearly: 365, custom: 1 };
 

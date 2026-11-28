@@ -1,0 +1,7 @@
+.favorites-page h1 { margin-bottom: 6px; }
+
+.favorites-page .stack { gap: 20px; }
+
+.favorites-page .property-card {
+  max-width: 460px;
+}

@@ -1,8 +1,9 @@
+import './Layout.css';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { api } from '../api/client.js';
-import { useAuth } from '../context/AuthContext.jsx';
-import { Footer } from './Footer.jsx';
+import { api } from '../../api/client.js';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { Footer } from '../Footer/Footer.jsx';
 
 export function Layout() {
   const { user, isAuthenticated, hasRole, logout } = useAuth();

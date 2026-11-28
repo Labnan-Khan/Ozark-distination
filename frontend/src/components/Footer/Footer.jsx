@@ -1,5 +1,6 @@
+import './Footer.css';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 
 export function Footer() {
   const { isAuthenticated, hasRole } = useAuth();

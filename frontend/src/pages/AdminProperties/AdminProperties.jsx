@@ -1,7 +1,8 @@
+import './AdminProperties.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, queryString } from '../api/client.js';
-import { ErrorBanner, Loading, StatusPill, errorText, formatDateTime } from '../components/ui.jsx';
+import { api, queryString } from '../../api/client.js';
+import { ErrorBanner, Loading, StatusPill, errorText, formatDateTime } from '../../components/ui/ui.jsx';
 
 function idOf(value) {
   return typeof value === 'string' ? value : value?._id || value?.id || '';
@@ -88,7 +89,7 @@ export function AdminProperties() {
   };
 
   return (
-    <section>
+    <section className="admin-properties-page">
       <div className="section-heading">
         <div>
           <h1>Admin — properties</h1>

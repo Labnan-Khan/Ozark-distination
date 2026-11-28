@@ -1,7 +1,8 @@
+import './OwnerProperties.css';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api/client.js';
-import { ErrorBanner, Loading, Pagination, StatusPill, errorText, formatDateTime } from '../components/ui.jsx';
+import { api } from '../../api/client.js';
+import { ErrorBanner, Loading, Pagination, StatusPill, errorText, formatDateTime } from '../../components/ui/ui.jsx';
 
 function idOf(value) {
   return typeof value === 'string' ? value : value?._id || value?.id || '';
@@ -283,7 +284,7 @@ export function OwnerProperties() {
   };
 
   return (
-    <section>
+    <section className="owner-properties-page">
       <div className="section-heading">
         <div>
           <h1>My properties</h1>

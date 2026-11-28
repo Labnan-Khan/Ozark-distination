@@ -1,7 +1,8 @@
+import './Bookings.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, money, queryString } from '../api/client.js';
-import { ErrorBanner, Loading, Pagination, StatusPill, errorText, formatDate, formatDateTime } from '../components/ui.jsx';
+import { api, money, queryString } from '../../api/client.js';
+import { ErrorBanner, Loading, Pagination, StatusPill, errorText, formatDate, formatDateTime } from '../../components/ui/ui.jsx';
 
 function idOf(value) {
   return typeof value === 'string' ? value : value?._id || value?.id || '';
@@ -74,7 +75,7 @@ export function Bookings({ mode = 'customer' }) {
   };
 
   return (
-    <section>
+    <section className="bookings-page">
       <div className="section-heading">
         <div>
           <h1>{isOwner ? 'Booking inbox' : 'My bookings'}</h1>
