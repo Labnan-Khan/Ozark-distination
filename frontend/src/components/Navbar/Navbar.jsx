@@ -110,9 +110,6 @@ export function Navbar() {
 
       <nav aria-label="Main navigation">
         <ul className={`navLi ${dropMenu ? 'navLiM' : ''}`} onClick={closeMenu}>
-          <li className="mobile-search-item" onClick={(event) => event.stopPropagation()}>
-            <SearchBar className="nav-search-mobile" onDone={closeMenu} />
-          </li>
           <li><NavLink className={linkClass} to="/">Home</NavLink></li>
           {hasRole('customer') && <li><NavLink className={linkClass} to="/bookings">My bookings</NavLink></li>}
           {hasRole('customer') && <li><NavLink className={linkClass} to="/favorites">Favorites</NavLink></li>}

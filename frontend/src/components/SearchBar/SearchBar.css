@@ -56,3 +56,25 @@
 @media (max-width: 1100px) {
   .nav-search { max-width: 300px; }
 }
+
+@media (max-width: 620px) {
+  .nav-search-header {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 190px;
+  }
+
+  .nav-search-input {
+    height: 38px;
+    padding: 0 42px 0 13px;
+    font-size: 12px;
+  }
+
+  .nav-search-button {
+    top: 4px;
+    right: 4px;
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+}
