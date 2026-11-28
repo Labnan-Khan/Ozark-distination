@@ -110,7 +110,7 @@ export function Navbar() {
 
       <nav aria-label="Main navigation">
         <ul className={`navLi ${dropMenu ? 'navLiM' : ''}`} onClick={closeMenu}>
-          <li><NavLink className={linkClass} to="/">Home</NavLink></li>
+          <li><NavLink className={linkClass} to="/">Explore</NavLink></li>
           {hasRole('customer') && <li><NavLink className={linkClass} to="/bookings">My bookings</NavLink></li>}
           {hasRole('customer') && <li><NavLink className={linkClass} to="/favorites">Favorites</NavLink></li>}
           {hasRole('owner') && <li><NavLink className={linkClass} to="/owner/properties">My properties</NavLink></li>}
@@ -131,7 +131,7 @@ export function Navbar() {
           ) : (
             <>
               <li><NavLink className={linkClass} to="/login">Log in</NavLink></li>
-              <li><NavLink className={({ isActive }) => `navAction button small ${isActive ? 'active' : ''}`} to="/register">Sign up</NavLink></li>
+              <li><NavLink className={({ isActive }) => `navAction button small signup-button ${isActive ? 'active' : ''}`} to="/register">Sign up</NavLink></li>
             </>
           )}
         </ul>

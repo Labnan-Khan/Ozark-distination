@@ -139,6 +139,21 @@
   border-bottom: 0;
 }
 
+.navLi li .navAction.button.signup-button {
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  box-shadow: none;
+}
+
+.navLi li .navAction.button.signup-button:hover,
+.navLi li .navAction.button.signup-button.active {
+  background: #000;
+  color: #fff;
+  filter: none;
+  transform: none;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
