@@ -1,3 +1,24 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.brand-logo {
+  display: block;
+  width: 46px;
+  height: 34px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand-text {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+
 .footer {
   color: var(--muted);
   background: var(--soft);

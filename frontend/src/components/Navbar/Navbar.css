@@ -1,0 +1,262 @@
+/* Ozark Destination adaptation of the supplied Abu Sohail navbar design. */
+.nav {
+  position: sticky;
+  top: 0;
+  transition: transform 0.3s ease;
+  z-index: 50;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(236, 247, 240, 0.94);
+  color: var(--green);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(64, 136, 108, 0.18);
+}
+
+.nav.show { transform: translateY(0); }
+.nav.hide { transform: translateY(-100%); }
+
+.nav .navName {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: min(420px, 46%);
+  padding-left: 20px;
+}
+
+.nav .navName a {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.nav .navName a .navLogo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('/ozarkIcon.png');
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  height: 48px;
+  width: 58px;
+  flex: 0 0 auto;
+}
+
+.nav .navName a .navMainRight {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.nav .navName a p {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0;
+  background: linear-gradient(90deg, #2f6b54, #40886c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav .navName a .navMainRight div {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.nav .navName a .navMainRight div span {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  border-right: 2px solid var(--accent);
+  color: var(--green);
+  padding: 0 8px;
+}
+
+.nav .navName a .navMainRight div span:first-child { padding-left: 0; }
+.nav .navName a .navMainRight div span:last-child { padding-right: 0; border: none; }
+
+.nav > nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.nav .navLi {
+  width: min(62%, 900px);
+  height: 100%;
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 22px;
+  margin: 0;
+}
+
+.navLi li { transition: all 0.3s ease; }
+
+.navLi li a,
+.navLi li .navAction:not(.button) {
+  color: var(--green);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 2px;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.navLi li a:hover,
+.navLi li a.active,
+.navLi li .navAction:not(.button):hover {
+  border-bottom-color: var(--accent);
+}
+
+.navLi li .navAction.button {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.navMenu {
+  display: none;
+}
+
+.navBackdrop {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .nav .navLi {
+    display: flex;
+    position: fixed;
+    top: 80px;
+    right: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: min(320px, 86vw);
+    height: auto;
+    max-height: calc(100vh - 80px);
+    gap: 6px;
+    padding: 22px;
+    background-color: #e7f3ed;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(110%);
+    transition: all 0.4s ease-out;
+    overflow-y: auto;
+    border: 1px solid rgba(64, 136, 108, 0.3);
+    border-bottom-left-radius: 30px;
+    border-top: 0;
+    border-right: 0;
+    box-shadow: -8px 12px 30px rgba(47, 107, 84, 0.18);
+  }
+
+  .nav .navLi.navLiM {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .navLi li a,
+  .navLi li .navAction:not(.button),
+  .navLi li .navAction.button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 0;
+    padding: 11px 12px;
+    border-radius: 12px;
+  }
+
+  .navLi li a:hover,
+  .navLi li a.active,
+  .navLi li .navAction:not(.button):hover {
+    background: rgba(64, 136, 108, 0.12);
+    border-bottom: 0;
+  }
+
+  .navMenu {
+    display: block;
+    z-index: 70;
+    color: var(--green);
+    font-size: 28px;
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    right: 20px;
+    top: 24px;
+    background: none;
+    border: 0;
+    transition: all 0.2s ease;
+  }
+
+  .navBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 34, 34, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 45;
+  }
+
+  .navBackdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .nav .navName {
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-left: 16px;
+    width: 70%;
+  }
+
+  .nav .navName a .navLogo {
+    height: 42px;
+    width: 50px;
+  }
+
+  .nav .navName a p { font-size: 17px; }
+  .nav .navName a .navMainRight div span { font-size: 9px; padding: 0 6px; }
+  .navMenu { right: 14px; top: 24px; }
+}
