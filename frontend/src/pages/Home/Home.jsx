@@ -1,6 +1,7 @@
 import './Home.css';
 import '../../components/ui/ui.css';
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { api, queryString } from '../../api/client.js';
 import { PropertyCard } from '../../components/PropertyCard/PropertyCard.jsx';
 
@@ -10,7 +11,12 @@ const emptyFilters = {
 };
 
 export function Home() {
-  const [filters, setFilters] = useState(emptyFilters);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [filters, setFilters] = useState(() => ({
+    ...emptyFilters,
+    q: new URLSearchParams(location.search).get('q') || ''
+  }));
   const [categories, setCategories] = useState([]);
   const [result, setResult] = useState({ properties: [], meta: null });
   const [page, setPage] = useState(1);
@@ -20,6 +26,12 @@ export function Home() {
   useEffect(() => {
     api.get('/categories').then(({ data }) => setCategories(data?.categories || data || [])).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get('q') || '';
+    setFilters((current) => (current.q === q ? current : { ...current, q }));
+    setPage(1);
+  }, [location.search]);
 
   useEffect(() => {
     let active = true;
@@ -53,6 +65,11 @@ export function Home() {
   const submit = (event) => {
     event.preventDefault();
     setPage(1);
+    const params = new URLSearchParams(location.search);
+    const q = filters.q.trim();
+    if (q) params.set('q', q);
+    else params.delete('q');
+    navigate({ pathname: '/', search: params.toString() ? `?${params}` : '' }, { replace: true });
   };
 
   return (

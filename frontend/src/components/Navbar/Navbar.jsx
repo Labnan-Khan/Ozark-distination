@@ -4,6 +4,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { RiMenuLine, RiMenuUnfold4Line } from 'react-icons/ri';
 import { api } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { SearchBar } from '../SearchBar/SearchBar.jsx';
 
 export function Navbar() {
   const { user, isAuthenticated, hasRole, logout } = useAuth();
@@ -89,10 +90,11 @@ export function Navbar() {
           <div className="navLogo" aria-hidden="true" />
           <div className="navMainRight">
             <p>OZARK DESTINATION</p>
-            
           </div>
         </Link>
       </div>
+
+      <SearchBar className="nav-search-header" />
 
       <button
         type="button"
@@ -108,6 +110,9 @@ export function Navbar() {
 
       <nav aria-label="Main navigation">
         <ul className={`navLi ${dropMenu ? 'navLiM' : ''}`} onClick={closeMenu}>
+          <li className="mobile-search-item" onClick={(event) => event.stopPropagation()}>
+            <SearchBar className="nav-search-mobile" onDone={closeMenu} />
+          </li>
           <li><NavLink className={linkClass} to="/">Home</NavLink></li>
           {hasRole('customer') && <li><NavLink className={linkClass} to="/bookings">My bookings</NavLink></li>}
           {hasRole('customer') && <li><NavLink className={linkClass} to="/favorites">Favorites</NavLink></li>}

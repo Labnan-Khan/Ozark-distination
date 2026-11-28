@@ -6,9 +6,10 @@
   z-index: 50;
   width: 100%;
   height: 80px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) minmax(220px, 420px) minmax(0, 1fr);
+  gap: 24px;
+  padding: 0 32px;
   align-items: center;
   background-color: rgba(236, 247, 240, 0.94);
   color: var(--green);
@@ -25,8 +26,8 @@
   justify-content: center;
   align-items: center;
   height: 100%;
-  width: min(420px, 46%);
-  padding-left: 20px;
+  width: auto;
+  padding-left: 0;
 }
 
 .nav .navName a {
@@ -93,19 +94,20 @@
   height: 100%;
   display: flex;
   align-items: center;
+  justify-self: end;
 }
 
 .nav .navLi {
-  width: min(62%, 900px);
+  width: auto;
   height: 100%;
   list-style: none;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding-right: 32px;
-  font-size: 14px;
+  padding-right: 0;
+  font-size: 13px;
   font-weight: 600;
-  gap: 22px;
+  gap: 14px;
   margin: 0;
 }
 
@@ -159,7 +161,26 @@
   display: none;
 }
 
+.mobile-search-item {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .nav { gap: 16px; }
+  .nav .navLi { gap: 10px; }
+}
+
 @media (max-width: 850px) {
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+
+  .nav-search-header { display: none; }
+  .mobile-search-item { display: block; }
+  .nav-search-mobile { max-width: none; }
+
   .nav .navLi {
     display: flex;
     position: fixed;
@@ -246,9 +267,9 @@
 @media (max-width: 620px) {
   .nav .navName {
     justify-content: flex-start;
-    align-items: flex-start;
-    padding-left: 16px;
-    width: 70%;
+    align-items: center;
+    padding-left: 0;
+    width: auto;
   }
 
   .nav .navName a .navLogo {
