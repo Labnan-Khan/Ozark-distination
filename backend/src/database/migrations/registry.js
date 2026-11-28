@@ -1,3 +1,5 @@
+import { recategorizePropertiesMigration } from './v002_recategorize_properties.js';
+
 /**
  * Idempotent migrations with forward/rollback/dry-run support.
  * Add new migrations to MIGRATIONS in ascending version order; never edit an
@@ -29,5 +31,6 @@ export const MIGRATIONS = Object.freeze([
       }
       return report;
     }
-  }
+  },
+  recategorizePropertiesMigration
 ]);
