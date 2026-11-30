@@ -6,3 +6,4 @@ dist/
 *.log
 .DS_Store
 public/__admin_session.js
+public/__qa_bootstrap.html

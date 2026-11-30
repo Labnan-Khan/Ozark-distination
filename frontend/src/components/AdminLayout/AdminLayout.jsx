@@ -40,7 +40,7 @@ const NAV_GROUPS = [
       // { to: '/admin/properties?approvalStatus=pending', label: 'Pending Approvals', Icon: RiTimeLine, badge: 'pending' },
       // { to: '/admin/properties?listingStatus=published', label: 'Published Properties', Icon: RiCheckboxCircleLine },
       // { to: '/admin/properties?approvalStatus=rejected', label: 'Rejected Properties', Icon: RiCloseCircleLine },
-      // { to: '/admin/change-requests', label: 'Property Change Requests', Icon: RiEditLine }
+      { to: '/admin/change-requests', label: 'Change Requests', Icon: RiEditLine }
     ]
   },
   {
@@ -72,7 +72,7 @@ const NAV_GROUPS = [
     label: 'System',
     items: [
       // { to: '/notifications', label: 'Notifications', Icon: RiNotification3Line },
-      // { to: '/admin/activity', label: 'Activity Logs', Icon: RiHistoryLine },
+      { to: '/admin/activity', label: 'Activity Logs', Icon: RiHistoryLine },
       { to: '/admin/settings', label: 'Settings', Icon: RiSettings3Line }
     ]
   }
