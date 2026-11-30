@@ -1,0 +1,35 @@
+.admin-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #dfe5e2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.admin-input:focus {
+  border-color: rgba(64, 136, 108, 0.6);
+  box-shadow: 0 0 0 3px rgba(64, 136, 108, 0.12);
+}
+.admin-setting-value {
+  display: inline-block;
+  max-width: 320px;
+  overflow: hidden;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: #f2f5f3;
+  color: #365c4b;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.admin-setting-editor { display: grid; gap: 8px; }
+.admin-setting-editor label { font-size: 12px; font-weight: 800; }
+.admin-setting-editor textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.admin-setting-editor small { color: var(--muted); font-size: 11px; }
+.admin-setting-editor code { padding: 2px 5px; border-radius: 5px; background: #f2f5f3; }
+.admin-setting-editor p { margin: 4px 0 0; color: #99a49f; font-size: 10px; overflow-wrap: anywhere; }

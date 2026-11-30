@@ -40,10 +40,10 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: var(--accent-gradient);
+  background: var(--accent);
   color: #fff;
   font-size: 17px;
-  box-shadow: 0 3px 8px rgba(64, 136, 108, 0.28);
+  box-shadow: 0 2px 6px rgba(47, 107, 84, 0.18);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 

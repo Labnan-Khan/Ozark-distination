@@ -89,6 +89,7 @@ async function request(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     headers: requestHeaders,
+    cache: 'no-store',
     body: body === undefined
       ? undefined
       : body instanceof FormData

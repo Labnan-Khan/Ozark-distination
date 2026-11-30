@@ -29,19 +29,16 @@ export function PropertyCard({ property }) {
         {cover?.secureUrl
           ? <img src={cover.secureUrl} alt={property.title} loading="lazy" />
           : <span className="image-placeholder">No image yet</span>}
-        {property.availability?.status && (
-          <span className={`pill ${property.availability.status}`}>{property.availability.status}</span>
-        )}
+        <span className={`pill `}>
+          
+          {property.categorySnapshot?.name || property.category?.name || 'Property'}
+        </span>
+        
       </div>
       <div className="property-body">
         <h3>{property.title}</h3>
-        <p className="muted">
-          {[property.address?.area, property.address?.city, property.address?.country].filter(Boolean).join(', ')}
-        </p>
-        <p className="muted small">
-          {property.categorySnapshot?.name || property.category?.name || 'Property'}
-          {bedrooms ? ` · ${bedrooms} bedrooms` : ''}
-        </p>
+        
+        
         <div className="price-row">
           {rates.slice(0, 2).map((rate) => (
             <span key={rate.period}>{money(rate.amountMinor)}/{rate.period}</span>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api, queryString } from '../../api/client.js';
 import { PropertyCard } from '../../components/PropertyCard/PropertyCard.jsx';
+import { SearchPanel } from '../../components/SearchPanel/SearchPanel.jsx';
 
 const emptyFilters = {
   q: '', city: '', categoryId: '', minPrice: '', maxPrice: '',
@@ -52,8 +53,8 @@ export function Home() {
     return () => { active = false; };
   }, [filters, page]);
 
-  const update = (key) => (event) => {
-    setFilters((current) => ({ ...current, [key]: event.target.value }));
+  const updateField = (key, value) => {
+    setFilters((current) => ({ ...current, [key]: value }));
     setPage(1);
   };
 
@@ -80,67 +81,11 @@ export function Home() {
         <p>Discover approved homes, apartments, and workspaces with real availability.</p>
       </div>
 
-      <form className="search-panel" onSubmit={submit}>
-        <div className="search-field search-field-wide">
-          <label htmlFor="search-q">Where</label>
-          <input id="search-q" placeholder="Search by title or keyword" value={filters.q} onChange={update('q')} />
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-city">City</label>
-          <input id="search-city" placeholder="Any city" value={filters.city} onChange={update('city')} />
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-category">Type</label>
-          <select id="search-category" value={filters.categoryId} onChange={update('categoryId')}>
-            <option value="">Any type</option>
-            {categories.map((category) => {
-              const categoryId = category.id || category._id;
-              return <option key={categoryId} value={categoryId}>{category.name}</option>;
-            })}
-          </select>
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-period">Period</label>
-          <select id="search-period" value={filters.period} onChange={update('period')}>
-            <option value="">Any period</option>
-            <option value="daily">Daily</option>
-            <option value="weekly">Weekly</option>
-            <option value="monthly">Monthly</option>
-            <option value="yearly">Yearly</option>
-          </select>
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-check-in">Check in</label>
-          <input id="search-check-in" type="date" value={filters.checkIn} onChange={update('checkIn')} />
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-check-out">Check out</label>
-          <input id="search-check-out" type="date" value={filters.checkOut} onChange={update('checkOut')} />
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-min-price">Min price</label>
-          <input id="search-min-price" type="number" min="0" placeholder="Any" value={filters.minPrice} onChange={update('minPrice')} />
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-max-price">Max price</label>
-          <input id="search-max-price" type="number" min="0" placeholder="Any" value={filters.maxPrice} onChange={update('maxPrice')} />
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-bedrooms">Bedrooms</label>
-          <input id="search-bedrooms" type="number" min="0" placeholder="Any" value={filters.bedroomsMin} onChange={update('bedroomsMin')} />
-        </div>
-        <div className="search-field">
-          <label htmlFor="search-sort">Sort by</label>
-          <select id="search-sort" value={filters.sort} onChange={update('sort')}>
-            <option value="newest">Newest</option>
-            <option value="price_asc">Price: low to high</option>
-            <option value="price_desc">Price: high to low</option>
-          </select>
-        </div>
-        <button className="search-submit" type="submit">
-          <span aria-hidden="true">⌕</span> Search
-        </button>
-      </form>
+      <SearchPanel
+        filters={filters}
+        onChange={updateField}
+        onSubmit={submit}
+      />
 
       <div className="category-chips" aria-label="Browse by category">
         <button

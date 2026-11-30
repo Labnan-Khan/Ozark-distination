@@ -1,0 +1,76 @@
+.admin-users-toolbar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.5fr) repeat(3, minmax(130px, 1fr)) auto auto;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.admin-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #dfe5e2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.admin-input:focus {
+  border-color: rgba(64, 136, 108, 0.6);
+  box-shadow: 0 0 0 3px rgba(64, 136, 108, 0.12);
+}
+.admin-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+}
+.admin-link-button:hover { text-decoration: underline; }
+
+.admin-user-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf0ee;
+}
+.admin-user-detail-head > span {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f4ed;
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 900;
+}
+.admin-user-detail-head > div { min-width: 0; display: grid; }
+.admin-user-detail-head strong { font-size: 15px; overflow-wrap: anywhere; }
+.admin-user-detail-head small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.admin-user-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 16px 0 0; }
+.admin-user-detail dl > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  border: 1px solid #edf0ee;
+  border-radius: 11px;
+  background: #fbfcfb;
+}
+.admin-user-detail dt { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.admin-user-detail dd { margin: 0; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+
+@media (max-width: 1240px) {
+  .admin-users-toolbar { grid-template-columns: repeat(3, minmax(140px, 1fr)); }
+}
+@media (max-width: 700px) {
+  .admin-users-toolbar { grid-template-columns: 1fr; }
+  .admin-user-detail dl { grid-template-columns: 1fr; }
+}
